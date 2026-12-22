@@ -1,0 +1,36 @@
+
+body {
+  font-family: "Brush Script MT", cursive;
+  margin: 0;
+  background: #f4f7fb;
+  color: #000000;
+}
+header {
+  background: #de52ce;
+  color: #fff;
+  padding: 20px 20px;
+  text-align: left;
+}
+main {
+  max-width: 960px;
+  background: #630243;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+section {
+  background: #c80888;
+
+  padding: 24px;
+  margin-bottom: 24px;
+  /*box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);*/
+}
+section h2 {
+  margin-top: 0;
+  color: #ff00ee;
+}
+footer {
+  padding: 24px;
+  text-align: center;
+  background: #e8edf4;
+  font-size: 0.9rem;
+}
