@@ -1,36 +1,86 @@
+:root {
+  --dark-header-bg: #4A3548;
+  --dark-txt-color: #EEC1D0;
+  --dark-body-bg: #2b2b2c;
+
+  --light-header-bg: #9FB1BC;
+  --light-txt-color: #6E4735;
+  --light-body-bg: #B3AFA6;
+
+  --header-bg: var(--dark-header-bg);
+  --txt-color: var(--dark-txt-color);
+  --body-bg: var(--dark-body-bg);
+}
+
+
+a {
+  color: var(--txt-color);
+}
+
 
 body {
-  font-family: "Brush Script MT", cursive;
+  font-family: /*"Segoe UI", "Brush Script MT",*/ cursive;
   margin: 0;
-  background: #f4f7fb;
-  color: #000000;
+  background: var(--header-bg);
+  color: var(--txt-color);
 }
 header {
-  background: #de52ce;
-  color: #fff;
   padding: 20px 20px;
   text-align: left;
 }
 main {
   max-width: 960px;
-  background: #630243;
+  background: var(--body-bg);
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 20px 20px;
 }
-section {
-  background: #c80888;
 
-  padding: 24px;
-  margin-bottom: 24px;
-  /*box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);*/
+.theme {
+  display: flex;
+  align-items: center;
 }
-section h2 {
-  margin-top: 0;
-  color: #ff00ee;
+
+.theme input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
-footer {
-  padding: 24px;
-  text-align: center;
-  background: #e8edf4;
-  font-size: 0.9rem;
+.theme label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  label[for="dark"] { display: grid;}
+  label[for="light"] {display: none;}
+}
+
+:root:has(#dark:checked) label[for="light"] {
+  display: grid;
+ 
+}
+:root:has(#dark:checked) label[for="dark"] {
+  display: none;
+}
+:root:has(#light:checked) label[for="light"] {
+  display: none;
+}
+:root:has(#light:checked) label[for="dark"] {
+  display: grid;
+}
+
+:root:has(#light:checked) {
+  --header-bg: var(--dark-header-bg);
+  --txt-color: var(--dark-txt-color);
+  --body-bg: var(--dark-body-bg);
+}
+
+:root:has(#dark:checked) {
+  --header-bg: var(--light-header-bg);
+  --txt-color: var(--light-txt-color);
+  --body-bg: var(--light-body-bg);
 }
